@@ -1,0 +1,6 @@
+bin/
+obj/
+.vs/
+
+# Dataset: descargar de Kaggle (no versionar 10 MB de CSV)
+data/
