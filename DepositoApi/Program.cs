@@ -29,3 +29,4 @@ app.MapPost("/predict", (BankClient client, IDepositPredictor predictor) =>
 
 app.Run();
 
+public partial class Program { }
