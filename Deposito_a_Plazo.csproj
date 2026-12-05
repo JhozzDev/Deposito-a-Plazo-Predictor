@@ -5,6 +5,8 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <!-- los otros proyectos viven dentro de esta carpeta; no mezclar sus .cs ni sus obj -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);Deposito*\**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>
@@ -13,17 +15,6 @@
     <PackageReference Include="Microsoft.ML.LightGbm" Version="6.0.0" />
   </ItemGroup>
 
-  <!-- el proyecto de la API vive dentro de esta carpeta; no mezclar sus .cs -->
-  <ItemGroup>
-    <Compile Remove="DepositoApi\**" />
-    <Compile Remove="Deposito.Core\**" />
-    <Content Remove="DepositoApi\**" />
-    <Content Remove="Deposito.Core\**" />
-    <None Remove="DepositoApi\**" />
-    <None Remove="Deposito.Core\**" />
-    <EmbeddedResource Remove="DepositoApi\**" />
-    <EmbeddedResource Remove="Deposito.Core\**" />
-  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="Deposito.Core\Deposito.Core.csproj" />
   </ItemGroup>

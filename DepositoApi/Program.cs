@@ -23,8 +23,11 @@ app.MapGet("/health", () => "Healthy");
 app.MapGet("/model", () => new { columnas = modelInputSchema.Count });
 app.MapPost("/predict", (BankClient client, IDepositPredictor predictor) =>
 {
+    var errors = BankClientValidator.Validate(client);
+    if (errors.Count > 0) return Results.ValidationProblem(errors);
+
     var score = predictor.Score(client);
-    return new { score, compra = score >= -1.5f };
+    return Results.Ok(new { score, compra = score >= -1.5f });
 });
 
 app.Run();
