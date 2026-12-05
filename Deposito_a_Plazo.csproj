@@ -13,4 +13,12 @@
     <PackageReference Include="Microsoft.ML.LightGbm" Version="6.0.0" />
   </ItemGroup>
 
+  <!-- el proyecto de la API vive dentro de esta carpeta; no mezclar sus .cs -->
+  <ItemGroup>
+    <Compile Remove="DepositoApi\**" />
+    <Content Remove="DepositoApi\**" />
+    <None Remove="DepositoApi\**" />
+    <EmbeddedResource Remove="DepositoApi\**" />
+  </ItemGroup>
+
 </Project>

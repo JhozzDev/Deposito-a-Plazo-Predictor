@@ -1,0 +1,6 @@
+@DepositoApi_HostAddress = http://localhost:5151
+
+GET {{DepositoApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
