@@ -1,4 +1,5 @@
-﻿using Microsoft.ML;
+﻿using Deposito.Core;
+using Microsoft.ML;
 using Microsoft.ML.Data;
 using Microsoft.ML.Trainers.FastTree;
 
@@ -109,3 +110,5 @@ var nuevo = new BankClient
 
 var pred = engine.Predict(nuevo);
 Console.WriteLine($"score={pred.Score:F3}  compra={pred.Score >= -1.5f}");
+
+

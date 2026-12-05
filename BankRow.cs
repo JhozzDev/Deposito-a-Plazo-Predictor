@@ -1,6 +1,7 @@
 using Microsoft.ML.Data;
 
 // Una fila del CSV Bank Marketing. LoadColumn = indice de columna en el archivo.
+// Solo para entrenamiento: la API no conoce esta clase.
 public class BankRow
 {
     [LoadColumn(0)] public float Age { get; set; }

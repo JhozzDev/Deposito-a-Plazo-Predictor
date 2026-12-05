@@ -1,10 +1,14 @@
-﻿using Microsoft.ML;
+﻿using Deposito.Core;
+using Microsoft.ML;
 
 var mlContext = new MLContext();
 var model = mlContext.Model.Load("model.zip", out var modelInputSchema);
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
+builder.Services.AddSingleton(mlContext);
+builder.Services.AddSingleton(model);
+builder.Services.AddSingleton<IDepositPredictor, DepositPredictor>();
 
 var app = builder.Build();
 
@@ -17,13 +21,11 @@ app.UseHttpsRedirection();
 
 app.MapGet("/health", () => "Healthy");
 app.MapGet("/model", () => new { columnas = modelInputSchema.Count });
-
-app.MapPost("/predict", (BankClient client) =>
+app.MapPost("/predict", (BankClient client, IDepositPredictor predictor) =>
 {
-    // shortcut: crear el engine por petición es seguro pero no barato; usar PredictionEnginePool con volumen alto
-    var engine = mlContext.Model.CreatePredictionEngine<BankClient, BankPrediction>(model);
-    var pred = engine.Predict(client);
-    return new { score = pred.Score, compra = pred.Score >= -1.5f };
+    var score = predictor.Score(client);
+    return new { score, compra = score >= -1.5f };
 });
 
 app.Run();
+

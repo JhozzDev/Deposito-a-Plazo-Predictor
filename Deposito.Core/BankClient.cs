@@ -1,6 +1,5 @@
-using Microsoft.ML.Data;
+﻿namespace Deposito.Core;
 
-// Entrada de un cliente nuevo: mismas columnas con las que se entreno (sin Duration ni Y).
 public class BankClient
 {
     public float Age { get; set; }
@@ -26,5 +25,6 @@ public class BankClient
 
 public class BankPrediction
 {
-    [ColumnName("Score")] public float Score { get; set; }
+    public float Score { get; set; }
 }
+

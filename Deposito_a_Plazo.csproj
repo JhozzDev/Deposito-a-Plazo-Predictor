@@ -16,9 +16,16 @@
   <!-- el proyecto de la API vive dentro de esta carpeta; no mezclar sus .cs -->
   <ItemGroup>
     <Compile Remove="DepositoApi\**" />
+    <Compile Remove="Deposito.Core\**" />
     <Content Remove="DepositoApi\**" />
+    <Content Remove="Deposito.Core\**" />
     <None Remove="DepositoApi\**" />
+    <None Remove="Deposito.Core\**" />
     <EmbeddedResource Remove="DepositoApi\**" />
+    <EmbeddedResource Remove="Deposito.Core\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="Deposito.Core\Deposito.Core.csproj" />
   </ItemGroup>
 
 </Project>
